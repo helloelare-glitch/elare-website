@@ -247,7 +247,7 @@ export default function LoginPage() {
                 !form.email.trim() ||
                 !form.password.trim()
               }
-              className="flex h-14 w-full items-center justify-center gap-2 rounded-full bg-[#D4AF37] font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:bg-[#E2BD4E] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50"
+              className="flex h-14 w-full items-center justify-center gap-2 rounded-full border border-[#E0B83F] bg-[#D4AF37] font-semibold text-[#111111] shadow-[0_8px_20px_rgba(212,175,55,.25)] transition-all duration-300 hover:scale-[1.02] hover:bg-[#E0B83F] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-00"
             >
               {loading ? (
                 <>
