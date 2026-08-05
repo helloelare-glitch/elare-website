@@ -15,11 +15,21 @@ import { toast } from "sonner";
 
 import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
+import { useEffect, useState } from "react";
 
 export default function AccountPage() {
   const { user, logout } = useAuth();
 
   const { wishlist } = useWishlist();
+  const [orderCount, setOrderCount] = useState(0);
+
+useEffect(() => {
+  const savedOrders = JSON.parse(
+    localStorage.getItem("elare-orders") || "[]"
+  );
+
+  setOrderCount(savedOrders.length);
+}, []);
 
   async function handleLogout() {
     toast.success("✨ See You Soon", {
@@ -46,7 +56,7 @@ export default function AccountPage() {
     },
     {
       title: "Orders",
-      value: 0,
+      value: orderCount,
       icon: Package,
       href: "/orders",
     },
@@ -108,7 +118,7 @@ export default function AccountPage() {
           fontFamily: "var(--font-heading)",
         }}
       >
-        Welcome Back
+        Welcome
       </h1>
 
       <p className="mt-1 truncate text-sm text-gray-400">

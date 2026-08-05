@@ -115,7 +115,7 @@ export default function MobileDrawer({
               </div>
 
               <p className="mt-5 text-xs uppercase tracking-[0.4em] text-[#D4AF37]">
-                Welcome Back
+                Welcome
               </p>
 
               <p className="mt-2 max-w-[240px] truncate text-center text-sm text-gray-300">
