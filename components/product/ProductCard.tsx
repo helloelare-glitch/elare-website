@@ -6,6 +6,7 @@ type ProductCardProps = {
   title: string;
   price: number;
   slug: string;
+  sku: string;
 };
 
 export default function ProductCard({
