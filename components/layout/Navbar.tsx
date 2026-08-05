@@ -3,12 +3,11 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import Logo from "../Logo";
 import MobileDrawer from "@/components/layout/MobileDrawer";
 import SearchModal from "@/components/search/SearchModal";
 import UserDropdown from "@/components/auth/UserDropdown";
-
 import {
   Search,
   ShoppingBag,
@@ -154,32 +153,44 @@ export default function Navbar() {
             </Link>
 {/* Wishlist */}
 
-<Link
-  href="/wishlist"
-  className="group relative rounded-full border border-[#2A2A2A] p-2.5 transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#181818]"
->
-  <Heart
-    size={20}
-    className="text-white transition-all duration-300 group-hover:text-[#D4AF37]"
-  />
+<div className="relative">
+  <AnimatePresence>
+    {wishlistCount > 0 && (
+      <motion.div
+        key="wishlist"
+        initial={{ opacity: 0, scale: 0.8 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.8 }}
+        transition={{ duration: 0.2 }}
+      >
+        <Link
+          href="/wishlist"
+          className="group relative flex rounded-full border border-[#2A2A2A] p-2.5 transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#181818]"
+        >
+          <Heart
+            size={20}
+            className="text-white transition-all duration-300 group-hover:text-[#D4AF37]"
+          />
 
-  {wishlistCount > 0 && (
-    <motion.span
-    key={wishlistCount}
-    initial={{ scale: 0.6 }}
-    animate={{ scale: 1.15 }}
-    transition={{
-      duration: 0.25,
-      type: "spring",
-      stiffness: 500,
-      damping: 18,
-    }}
-    className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-black shadow-lg"
-  >
-    {wishlistCount}
-  </motion.span>
-  )}
-</Link>
+          <motion.span
+            key={wishlistCount}
+            initial={{ scale: 0.6 }}
+            animate={{ scale: 1.2 }}
+            transition={{
+              type: "spring",
+              stiffness: 500,
+              damping: 18,
+            }}
+            className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-black shadow-lg"
+          >
+            {wishlistCount}
+          </motion.span>
+        </Link>
+      </motion.div>
+    )}
+  </AnimatePresence>
+</div>
+
             {/* Desktop Login */}
 
             {user ? (
