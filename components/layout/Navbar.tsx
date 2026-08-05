@@ -148,7 +148,7 @@ export default function Navbar() {
             duration: 0.01,
           },
         }}
-        transition={{ duration: 0.1 }}
+        transition={{ duration: 0}}
       >
         <Link
           href="/wishlist"
