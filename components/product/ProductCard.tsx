@@ -6,6 +6,8 @@ import { Heart } from "lucide-react";
 import { toast } from "sonner";
 
 import { useWishlist } from "@/context/WishlistContext";
+import { useRouter, usePathname } from "next/navigation";
+import { useAuth } from "@/context/AuthContext";
 
 type ProductCardProps = {
   id: number;
@@ -28,27 +30,37 @@ export default function ProductCard({
   } = useWishlist();
 
   const wishlisted = isWishlisted(id);
+  const router = useRouter();
+const pathname = usePathname();
+const { user } = useAuth();
 
-  async function handleWishlist(
-    e: React.MouseEvent<HTMLButtonElement>
-  ) {
-    e.preventDefault();
-    e.stopPropagation();
+async function handleWishlist(
+  e: React.MouseEvent<HTMLButtonElement>
+) {
+  e.preventDefault();
+  e.stopPropagation();
 
-    try {
-      await toggleWishlist(id);
-
-      toast.success(
-        wishlisted
-          ? "Removed from wishlist"
-          : "Added to wishlist"
-      );
-    } catch {
-      toast.error(
-        "Something went wrong. Please try again."
-      );
-    }
+  if (!user) {
+    router.push(
+      `/login?redirect=${encodeURIComponent(pathname)}`
+    );
+    return;
   }
+
+  try {
+    await toggleWishlist(id);
+
+    toast.success(
+      wishlisted
+        ? "Removed from wishlist"
+        : "Added to wishlist"
+    );
+  } catch {
+    toast.error(
+      "Something went wrong. Please try again."
+    );
+  }
+}
 
   return (
     <Link
