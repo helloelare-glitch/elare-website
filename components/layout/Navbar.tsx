@@ -133,24 +133,6 @@ export default function Navbar() {
                 className="text-white transition-all duration-300 hover:text-[#D4AF37]"
               />
             </button>
-
-            {/* Cart */}
-
-            <Link
-              href="/cart"
-              className="group relative rounded-full border border-[#2A2A2A] p-2.5 transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#181818]"
-            >
-              <ShoppingBag
-                size={20}
-                className="text-white transition-all duration-300 group-hover:text-[#D4AF37]"
-              />
-
-              {totalItems > 0 && (
-                <span className="absolute -right-2 -top-2 flex h-5 w-5 animate-pulse items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-black shadow-lg">
-                  {totalItems}
-                </span>
-              )}
-            </Link>
 {/* Wishlist */}
 
 <div className="relative">
@@ -160,7 +142,7 @@ export default function Navbar() {
         key="wishlist"
         initial={{ opacity: 0, scale: 0.8 }}
         animate={{ opacity: 1, scale: 1 }}
-        exit={{ opacity: 0, scale: 0.8 }}
+        exit={{ opacity: 0, scale: 0 }}
         transition={{ duration: 0.2 }}
       >
         <Link
@@ -190,6 +172,24 @@ export default function Navbar() {
     )}
   </AnimatePresence>
 </div>
+            {/* Cart */}
+
+            <Link
+              href="/cart"
+              className="group relative rounded-full border border-[#2A2A2A] p-2.5 transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#181818]"
+            >
+              <ShoppingBag
+                size={20}
+                className="text-white transition-all duration-300 group-hover:text-[#D4AF37]"
+              />
+
+              {totalItems > 0 && (
+                <span className="absolute -right-2 -top-2 flex h-5 w-5 animate-pulse items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-black shadow-lg">
+                  {totalItems}
+                </span>
+              )}
+            </Link>
+
 
             {/* Desktop Login */}
 
