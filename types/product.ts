@@ -3,6 +3,8 @@ export interface Product {
 
   slug: string;
 
+  sku: string;
+
   category: string;
 
   title: string;
