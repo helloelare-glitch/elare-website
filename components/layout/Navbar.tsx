@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-
+import { motion } from "framer-motion";
 import Logo from "../Logo";
 import MobileDrawer from "@/components/layout/MobileDrawer";
 import SearchModal from "@/components/search/SearchModal";
@@ -14,16 +14,21 @@ import {
   ShoppingBag,
   User,
   Menu,
+  Heart,
 } from "lucide-react";
 
 import { useCart } from "@/context/CartContext";
 import { useAuth } from "@/context/AuthContext";
+import { useWishlist } from "@/context/WishlistContext";
 
 export default function Navbar() {
   const pathname = usePathname();
 
   const { cart } = useCart();
   const { user } = useAuth();
+  const { wishlist } = useWishlist();
+
+  const wishlistCount = wishlist.length;
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -147,7 +152,34 @@ export default function Navbar() {
                 </span>
               )}
             </Link>
+{/* Wishlist */}
 
+<Link
+  href="/wishlist"
+  className="group relative rounded-full border border-[#2A2A2A] p-2.5 transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#181818]"
+>
+  <Heart
+    size={20}
+    className="text-white transition-all duration-300 group-hover:text-[#D4AF37]"
+  />
+
+  {wishlistCount > 0 && (
+    <motion.span
+    key={wishlistCount}
+    initial={{ scale: 0.6 }}
+    animate={{ scale: 1.15 }}
+    transition={{
+      duration: 0.25,
+      type: "spring",
+      stiffness: 500,
+      damping: 18,
+    }}
+    className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-[#D4AF37] text-[10px] font-bold text-black shadow-lg"
+  >
+    {wishlistCount}
+  </motion.span>
+  )}
+</Link>
             {/* Desktop Login */}
 
             {user ? (
