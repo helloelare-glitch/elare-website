@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Cormorant_Garamond } from "next/font/google";
+import { WishlistProvider } from "@/context/WishlistContext";
 
 import "./globals.css";
 
@@ -39,6 +40,7 @@ export default function RootLayout({
     >
       <body className="bg-[#0F0F0F] text-white antialiased">
         <AuthProvider>
+          <WishlistProvider>
           <CartProvider>
             <Navbar />
 
@@ -52,6 +54,7 @@ export default function RootLayout({
               theme="dark"
             />
           </CartProvider>
+          </WishlistProvider>
         </AuthProvider>
       </body>
     </html>
