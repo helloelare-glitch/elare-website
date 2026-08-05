@@ -136,20 +136,16 @@ export default function Navbar() {
 {/* Wishlist */}
 
 <div className="relative">
-  <AnimatePresence>
+  <AnimatePresence mode="popLayout">
     {wishlistCount > 0 && (
       <motion.div
-        key="wishlist"
-        initial={{ opacity: 0, scale: 0.8 }}
-        animate={{ opacity: 1, scale: 1 }}
-        exit={{
-          opacity: 0,
-          transition: {
-            duration: 0.01,
-          },
-        }}
-        transition={{ duration: 0}}
-      >
+      layout
+      key="wishlist"
+      initial={{ opacity: 0, scale: 0.8 }}
+      animate={{ opacity: 1, scale: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.2 }}
+    >
         <Link
           href="/wishlist"
           className="group relative flex rounded-full border border-[#2A2A2A] p-2.5 transition-all duration-300 hover:border-[#D4AF37] hover:bg-[#181818]"
