@@ -44,8 +44,8 @@ export default function UserDropdown({ user }: Props) {
 
   const menuItems = [
     {
-      title: "My Profile",
-      href: "/profile",
+      title: "My Account",
+      href: "/account",
       icon: UserIcon,
     },
     {
