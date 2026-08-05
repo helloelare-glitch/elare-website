@@ -3,6 +3,7 @@ export const products: Product[] = [
   {
     id: 1,
     slug: "premium-black-tee",
+    sku: "ELR-BLK",
     category: "men",
     title: "Premium Black Tee",
     brand: "ElAre",
@@ -25,6 +26,7 @@ export const products: Product[] = [
   {
     id: 2,
     slug: "elegant-kurthi",
+    sku: "ELR-WKT",
     category: "women",
     title: "Elegant Kurthi",
     brand: "ElAre",
@@ -44,6 +46,7 @@ export const products: Product[] = [
   {
     id: 3,
     slug: "matching-couple-set",
+    sku: "ELR-CPL",
     category: "couple",
     title: "Matching Couple Set",
     brand: "ElAre",
@@ -63,17 +66,13 @@ export const products: Product[] = [
   {
   id: 4,
   slug: "classic-white-tee",
+  sku: "ELR-WHT",
   category: "men",
-
   title: "Classic White Tee",
-
   brand: "ElAre",
-
   description:
     "Classic premium white cotton T-shirt with a relaxed fit.",
-
   price: 899,
-
   discountPrice: 799,
 
   images: [
@@ -94,6 +93,7 @@ export const products: Product[] = [
  {
   id: 5,
   slug: "premium-cream-kurthi",
+  sku: "ELR-CRK",
   category: "women",
 
   title: "Premium Cream Kurthi",
@@ -126,6 +126,7 @@ images: [
   {
   id: 6,
   slug: "beige-couple-combo",
+  sku: "ELR-BCP",
   category: "couple",
 
   title: "Beige Couple Combo",
