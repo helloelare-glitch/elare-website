@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { User } from "@supabase/supabase-js";
 import { supabase } from "@/lib/supabase";
+import { useAuth } from "@/context/AuthContext";
 
 import {
   ChevronDown,
@@ -37,8 +38,10 @@ export default function UserDropdown({ user }: Props) {
       document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  const { logout } = useAuth();
+
   async function handleLogout() {
-    await supabase.auth.signOut();
+    await logout();
     setOpen(false);
   }
 

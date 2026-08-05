@@ -9,12 +9,25 @@ import {
   User,
   ChevronRight,
 } from "lucide-react";
-
+import { LogOut } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
-
+import { toast } from "sonner";
 export default function AccountPage() {
   const { user, logout } = useAuth();
+  async function handleLogout() {
+    toast.success("✨ See You Soon", {
+      description:
+        "Thank you for being a valued part of the ElAre family. We look forward to welcoming you back.",
+      duration: 1800,
+    });
+  
+    await new Promise((resolve) => setTimeout(resolve, 1800));
+  
+    await logout();
+  
+    window.location.href = "/";
+  }
   const { wishlist } = useWishlist();
 
   const cards = [
@@ -178,7 +191,7 @@ export default function AccountPage() {
             <div>
 
               <p className="text-sm uppercase tracking-[0.35em] text-[#D4AF37]">
-                PREMIUM
+                PRESTIGE
               </p>
 
               <h2
@@ -205,33 +218,66 @@ export default function AccountPage() {
           </div>
 
           <p className="mt-4 text-gray-400">
-            Register 10 ElAre products to unlock Premium Membership.
+            Register 10 ElAre products to unlock Prestige Membership.
           </p>
 
         </div>
 
-        {/* Logout */}
+{/* Logout */}
 
-        <div className="mt-10">
+<div className="mt-12 flex justify-end">
 
-          <button
-            onClick={logout}
-            className="
-              rounded-full
-              border
-              border-red-500/30
-              px-6
-              py-3
-              text-red-400
-              transition-all
-              duration-300
-              hover:bg-red-500/10
-            "
-          >
-            Logout
-          </button>
+  <button
+    onClick={handleLogout}
+    className="
+      group
+      relative
+      overflow-hidden
+      rounded-2xl
+      border
+      border-red-500/25
+      bg-gradient-to-br
+      from-[#1B1414]
+      via-[#141414]
+      to-[#101010]
+      px-7
+      py-4
+      transition-all
+      duration-500
+      hover:-translate-y-1
+      hover:border-red-500/60
+      hover:shadow-[0_15px_40px_rgba(239,68,68,0.18)]
+    "
+  >
+    {/* Hover Glow */}
 
-        </div>
+    <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100 bg-[radial-gradient(circle_at_top_right,rgba(239,68,68,0.15),transparent_60%)]" />
+
+    <div className="relative z-10 flex items-center gap-3">
+
+      <div className="rounded-full bg-red-500/10 p-2 transition-all duration-300 group-hover:bg-red-500 group-hover:text-white">
+
+        <LogOut size={18} />
+
+      </div>
+
+      <div className="text-left">
+
+        <p className="text-sm font-semibold text-red-400 transition-colors duration-300 group-hover:text-white">
+          Logout
+        </p>
+
+        <p className="text-xs text-gray-500">
+          Sign out securely
+        </p>
+
+      </div>
+
+    </div>
+
+  </button>
+
+</div>
 
       </section>
     </main>
