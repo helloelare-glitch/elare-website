@@ -119,13 +119,14 @@ export default function ShopClient({
 
           {filteredProducts.map((product) => (
 
-            <ProductCard
-              key={product.id}
-              slug={product.slug}
-              image={product.images[0]}
-              title={product.title}
-              price={product.discountPrice}
-            />
+<ProductCard
+  key={product.id}
+  id={product.id}
+  slug={product.slug}
+  image={product.images[0]}
+  title={product.title}
+  price={product.discountPrice}
+/>
 
           ))}
 

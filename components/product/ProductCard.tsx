@@ -1,20 +1,55 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
+import { Heart } from "lucide-react";
+import { toast } from "sonner";
+
+import { useWishlist } from "@/context/WishlistContext";
 
 type ProductCardProps = {
+  id: number;
   image: string;
   title: string;
   price: number;
   slug: string;
-  sku: string;
 };
 
 export default function ProductCard({
+  id,
   image,
   title,
   price,
   slug,
 }: ProductCardProps) {
+  const {
+    isWishlisted,
+    toggleWishlist,
+  } = useWishlist();
+
+  const wishlisted = isWishlisted(id);
+
+  async function handleWishlist(
+    e: React.MouseEvent<HTMLButtonElement>
+  ) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    try {
+      await toggleWishlist(id);
+
+      toast.success(
+        wishlisted
+          ? "Removed from wishlist"
+          : "Added to wishlist"
+      );
+    } catch {
+      toast.error(
+        "Something went wrong. Please try again."
+      );
+    }
+  }
+
   return (
     <Link
       href={`/product/${slug}`}
@@ -34,6 +69,23 @@ export default function ProductCard({
             className="premium-image object-cover object-top"
           />
 
+          {/* Wishlist */}
+
+          <button
+            type="button"
+            onClick={handleWishlist}
+            className="absolute right-3 top-3 z-20 rounded-full bg-black/60 p-2 backdrop-blur-md transition-all duration-300 hover:scale-110 hover:bg-black/80"
+          >
+            <Heart
+              size={20}
+              className={`transition-all duration-300 ${
+                wishlisted
+                  ? "fill-[#D4AF37] text-[#D4AF37]"
+                  : "text-white"
+              }`}
+            />
+          </button>
+
           <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
           {/* Desktop CTA */}
@@ -52,14 +104,10 @@ export default function ProductCard({
 
         <div className="p-3 sm:p-5">
 
-          {/* Gold Accent */}
-
           <div className="mb-3 h-[2px] w-8 rounded-full bg-[#D4AF37] transition-all duration-300 group-hover:w-14" />
 
           <h3 className="line-clamp-2 min-h-[42px] text-sm font-medium leading-5 text-white transition-colors duration-300 group-hover:text-[#FFF7E1] sm:text-lg sm:leading-6">
-
             {title}
-
           </h3>
 
           <div className="mt-3 flex items-center justify-between">
