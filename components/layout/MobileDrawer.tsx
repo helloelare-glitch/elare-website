@@ -202,7 +202,7 @@ export default function MobileDrawer({
               <div className="my-6 border-t border-[#222]" />
 
               <Link
-                href="/profile"
+                href="/account"
                 onClick={onClose}
                 className={`group mb-2 flex items-center justify-between rounded-2xl px-4 py-4 transition-all duration-300 ${
                   pathname === "/profile"
@@ -214,7 +214,7 @@ export default function MobileDrawer({
                   <div className="rounded-xl bg-[#191919] p-2">
                     <User size={18} />
                   </div>
-                  <span className="text-sm tracking-wide">My Profile</span>
+                  <span className="text-sm tracking-wide">My Account</span>
                 </div>
 
                 <ChevronRight size={18} className="text-gray-500 group-hover:translate-x-1 transition-transform" />
