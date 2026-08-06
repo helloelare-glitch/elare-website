@@ -128,3 +128,38 @@ html {
     color: #D4AF37;
   }
 }
+
+/* ===========================
+   ELARE PREMIUM INPUT
+=========================== */
+
+.premium-input {
+  width: 100%;
+  border-radius: 18px;
+  border: 1px solid #2d2d2d;
+  background: linear-gradient(
+    180deg,
+    #181818 0%,
+    #131313 100%
+  );
+  padding: 14px 18px;
+  color: white;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.premium-input::placeholder {
+  color: #777;
+}
+
+.premium-input:hover {
+  border-color: #3b3b3b;
+}
+
+.premium-input:focus {
+  border-color: #D4AF37;
+  box-shadow:
+    0 0 0 3px rgba(212,175,55,0.12),
+    0 10px 30px rgba(212,175,55,0.08);
+}
