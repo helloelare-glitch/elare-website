@@ -114,7 +114,7 @@ export default function AddressModal({
         onClick={(e) =>
           e.stopPropagation()
         }
-        className="relative w-[92%] max-w-2xl overflow-hidden rounded-[32px] border border-[#2A2A2A] bg-gradient-to-br from-[#181818] via-[#141414] to-[#101010] shadow-[0_35px_90px_rgba(0,0,0,.6)]"
+        className="relative w-[92%] max-w-2xl max-h-[90vh] flex flex-col overflow-hidden rounded-[32px] border border-[#2A2A2A] bg-gradient-to-br from-[#181818] via-[#141414] to-[#101010] shadow-[0_35px_90px_rgba(0,0,0,.6)]"
       >
         <div className="absolute -right-24 -top-24 h-60 w-60 rounded-full bg-[#D4AF37]/10 blur-3xl" />
 
@@ -147,7 +147,7 @@ export default function AddressModal({
 
         </div>
 
-        <div className="grid gap-5 p-8 md:grid-cols-2">
+        <div className="grid gap-5 p-8 md:grid-cols-2 overflow-y-auto flex-1 min-h-0">
 
           <input
             className="premium-input"
