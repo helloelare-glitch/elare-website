@@ -130,6 +130,8 @@ npm run build
 - Set all env vars in the host **before** building (NEXT_PUBLIC_* are baked
   in at build time), including `NEXT_PUBLIC_SITE_URL` with the final domain.
 - In Supabase → Authentication → URL Configuration, add your domain and
-  `https://your-domain/auth/callback` as redirect URLs (Google login).
+  `https://your-domain/auth/complete` as a redirect URL (Google login and
+  email confirmation), and enable the Email and Google providers under
+  Authentication → Providers.
 - Re-print QR tags if the domain changes — codes themselves stay the same,
   only the URL inside the QR changes.

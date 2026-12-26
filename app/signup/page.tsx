@@ -57,10 +57,11 @@ export default function SignupPage() {
 
     setLoading(true);
 
-    const { error } = await supabase.auth.signUp({
+    const { data, error } = await supabase.auth.signUp({
       email: form.email,
       password: form.password,
       options: {
+        emailRedirectTo: `${window.location.origin}/auth/complete`,
         data: {
           full_name: form.fullName,
         },
@@ -71,6 +72,24 @@ export default function SignupPage() {
 
     if (error) {
       toast.error(error.message);
+      return;
+    }
+
+    // Supabase returns an empty identities list when the email is already
+    // registered (to avoid leaking account existence).
+    if (data.user && data.user.identities?.length === 0) {
+      toast.error("An account with this email already exists. Please log in.");
+      router.push("/login");
+      return;
+    }
+
+    // When email confirmation is enabled there is no session yet: the
+    // account exists, but the customer must confirm before logging in.
+    if (!data.session) {
+      toast.success(
+        "Account created. Please check your email and confirm your account, then log in."
+      );
+      router.push("/login");
       return;
     }
 
@@ -90,7 +109,7 @@ export default function SignupPage() {
       await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
-          redirectTo: `${window.location.origin}/auth/callback`,
+          redirectTo: `${window.location.origin}/auth/complete`,
         },
       });
   

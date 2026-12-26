@@ -12,5 +12,14 @@ export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey);
 
 export const supabase = createClient(
   supabaseUrl || "https://placeholder.supabase.co",
-  supabaseAnonKey || "placeholder-anon-key"
+  supabaseAnonKey || "placeholder-anon-key",
+  {
+    auth: {
+      // PKCE keeps the OAuth/email-confirmation code exchange in the
+      // browser, where /auth/complete can store the resulting session.
+      flowType: "pkce",
+      detectSessionInUrl: true,
+      persistSession: true,
+    },
+  }
 );
