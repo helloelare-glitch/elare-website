@@ -76,7 +76,12 @@ export default function SignupPage() {
 
     toast.success("Account created successfully!");
 
-    router.push("/");
+    const redirectTo = new URLSearchParams(window.location.search).get("redirect");
+    router.push(
+      redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
+        ? redirectTo
+        : "/"
+    );
   };
   async function handleGoogleLogin() {
     setGoogleLoading(true);

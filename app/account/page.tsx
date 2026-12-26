@@ -16,11 +16,16 @@ import { toast } from "sonner";
 import { useAuth } from "@/context/AuthContext";
 import { useWishlist } from "@/context/WishlistContext";
 import { useEffect, useState } from "react";
+import { useMembership, vipPageClass } from "@/components/membership/useMembership";
+import MembershipBadge from "@/components/membership/MembershipBadge";
+import { TIER_LABELS } from "@/lib/elare/domain";
 
 export default function AccountPage() {
   const { user, logout } = useAuth();
 
   const { wishlist } = useWishlist();
+  const { membership, tier, isVip } = useMembership();
+  const registeredCount = membership?.registeredCount ?? 0;
   const [orderCount, setOrderCount] = useState(0);
 
 useEffect(() => {
@@ -68,7 +73,7 @@ useEffect(() => {
     },
     {
       title: "Registered",
-      value: 0,
+      value: registeredCount,
       icon: ShieldCheck,
       href: "/registered-products",
     },
@@ -76,14 +81,7 @@ useEffect(() => {
 
   return (
     <main
-      className="
-      min-h-screen
-      text-white
-
-      bg-[#0F0F0F]
-
-      bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.10),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(212,175,55,0.05),transparent_40%),#0F0F0F]
-    "
+      className={`min-h-screen text-white ${isVip ? vipPageClass : "bg-[#0F0F0F] bg-[radial-gradient(circle_at_top,rgba(212,175,55,0.10),transparent_35%),radial-gradient(circle_at_bottom_right,rgba(212,175,55,0.05),transparent_40%),#0F0F0F]"}`}
     >
               <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 lg:py-10">
 
@@ -127,9 +125,7 @@ useEffect(() => {
 
       <div className="mt-4 inline-flex items-center rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-4 py-1.5">
 
-        <span className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D4AF37]">
-          Standard
-        </span>
+        <MembershipBadge tier={tier} count={registeredCount} />
 
       </div>
 
@@ -244,7 +240,7 @@ useEffect(() => {
                     fontFamily: "var(--font-heading)",
                   }}
                 >
-                  Standard
+                  {TIER_LABELS[tier]}
                 </h2>
 
               </div>
@@ -252,7 +248,7 @@ useEffect(() => {
               <div className="rounded-full border border-[#D4AF37]/30 bg-[#D4AF37]/10 px-5 py-2">
 
                 <span className="text-lg font-bold text-[#D4AF37]">
-                  0 / 5
+                  {registeredCount} registered
                 </span>
 
               </div>
@@ -261,32 +257,34 @@ useEffect(() => {
 
             <div className="mt-8 h-2 overflow-hidden rounded-full bg-[#252525]">
 
-              <div className="h-full w-0 rounded-full bg-gradient-to-r from-[#D4AF37] to-[#FFE39A]" />
+              <div className="h-full rounded-full bg-[#D4AF37]" style={{ width: `${Math.min(100, (registeredCount / 11) * 100)}%` }} />
 
             </div>
 
             <div className="mt-6 flex items-center justify-between text-xs uppercase tracking-[0.15em] text-gray-500">
 
-              <span>Standard</span>
+              <span>Regular (0–4)</span>
 
-              <span>Premier</span>
+              <span>Elite (5–10)</span>
 
-              <span>Prestige</span>
-
-              <span>Elite</span>
+              <span>Premier (11+)</span>
 
             </div>
 
-            <p className="mt-6 text-sm leading-7 text-gray-400">
-              Register your first
-              <span className="font-semibold text-[#D4AF37]">
-                {" "}5 ElAre pieces{" "}
-              </span>
-              to unlock
-              <span className="font-semibold text-white">
-                {" "}Premier Status.
-              </span>
+            <p className="mt-6 text-sm leading-7 text-gray-300">
+              {membership?.toNextTier
+                ? `Register ${membership.toNextTier} more ElAre ${membership.toNextTier === 1 ? "piece" : "pieces"} to unlock ${tier === "regular" ? "Elite" : "Premier"} membership.`
+                : "You are a Premier Member — thank you for being part of ElAre."}
+              {membership?.customerId ? ` Your Customer ID is ${membership.customerId}.` : ""}
             </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href="/register" className="rounded-full bg-[#D4AF37] px-5 py-2.5 text-sm font-semibold text-black">Register a product</Link>
+              <Link href="/membership" className="rounded-full border border-[#D4AF37]/60 px-5 py-2.5 text-sm font-semibold text-[#D4AF37]">Membership</Link>
+              <Link href="/early-access" className="rounded-full border border-[#D4AF37]/60 px-5 py-2.5 text-sm font-semibold text-[#D4AF37]">Early Access</Link>
+              {membership?.role === "admin" ? (
+                <Link href="/admin" className="rounded-full border border-white/40 px-5 py-2.5 text-sm font-semibold text-white">Admin Dashboard</Link>
+              ) : null}
+            </div>
 
           </div>
 

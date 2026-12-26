@@ -56,6 +56,14 @@ export default function Navbar() {
       href: "/shop",
     },
     {
+      title: "Early Access",
+      href: "/early-access",
+    },
+    {
+      title: "Membership",
+      href: "/membership",
+    },
+    {
       title: "About",
       href: "/about",
     },

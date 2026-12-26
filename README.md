@@ -37,3 +37,13 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 # elare-website
 official elare ecommerce website
+
+## Admin, QR registration & membership
+
+Admin dashboard (`/admin`), QR product registration (`/register/<code>`),
+automatic Regular/Elite/Premier membership (`/membership`), My Registered
+Products and VIP early access are implemented on the existing Next.js +
+Supabase stack. To connect your Supabase project and go live, follow
+[docs/ELARE_SETUP.md](docs/ELARE_SETUP.md): env vars, run
+`supabase/migrations/202612260001_elare_admin_qr_membership.sql`, make the
+first admin, then generate/print QR codes from the admin dashboard.

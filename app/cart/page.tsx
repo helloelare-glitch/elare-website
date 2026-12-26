@@ -4,9 +4,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { Trash2 } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import { useMembership, vipPageClass } from "@/components/membership/useMembership";
+import MembershipBadge from "@/components/membership/MembershipBadge";
 
 
 export default function CartPage() {
+  const { tier, isVip, membership } = useMembership();
   const {
     cart,
     removeFromCart,
@@ -21,7 +24,7 @@ export default function CartPage() {
 
   if (cart.length === 0) {
     return (
-      <main className="min-h-screen bg-[#0F0F0F] text-white">
+      <main className={`min-h-screen text-white ${isVip ? vipPageClass : "bg-[#0F0F0F]"}`}>
 
         <div className="mx-auto flex max-w-7xl flex-col items-center px-5 py-24 text-center">
 
@@ -50,10 +53,13 @@ export default function CartPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#0F0F0F] text-white">
+    <main className={`min-h-screen text-white ${isVip ? vipPageClass : "bg-[#0F0F0F]"}`}>
 
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-20">
 
+        {isVip ? (
+          <div className="mb-6"><MembershipBadge tier={tier} count={membership?.registeredCount} /></div>
+        ) : null}
         <h1
           className="mb-8 text-4xl sm:mb-12 sm:text-6xl"
           style={{ fontFamily: "var(--font-heading)" }}

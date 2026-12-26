@@ -13,6 +13,9 @@ import {
   Info,
   Phone,
   ChevronRight,
+  ShieldCheck,
+  Crown,
+  Sparkles,
 } from "lucide-react";
 
 import { User as SupabaseUser } from "@supabase/supabase-js";
@@ -34,6 +37,21 @@ const navItems = [
     title: "Shop",
     href: "/shop",
     icon: ShoppingBag,
+  },
+  {
+    title: "Register Product",
+    href: "/register",
+    icon: ShieldCheck,
+  },
+  {
+    title: "Membership",
+    href: "/membership",
+    icon: Crown,
+  },
+  {
+    title: "Early Access",
+    href: "/early-access",
+    icon: Sparkles,
   },
   {
     title: "About",

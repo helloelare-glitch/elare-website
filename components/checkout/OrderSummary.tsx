@@ -3,6 +3,8 @@
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { toast } from "sonner";
+import { apiFetch } from "@/lib/elare/client";
 
 type Props = {
   form: {
@@ -31,10 +33,33 @@ const router = useRouter();
     (total, item) => total + item.price * item.quantity,
     0
   );
-  const handlePlaceOrder = () => {
+  const handlePlaceOrder = async () => {
   if (!validateForm()) {
     return;
   }
+  // Backend early-access gate: Elite/Premier eligibility and VIP discounts
+  // are decided on the server, not by hiding products in the UI.
+  const validation = await apiFetch<{
+    allowed: boolean;
+    discounts: { slug: string; discountPercent: number; unitPrice: number }[];
+  }>("/api/early-access/validate", {
+    method: "POST",
+    body: JSON.stringify({
+      items: cart.map((item) => ({
+        id: item.id, slug: item.slug, price: item.price, quantity: item.quantity,
+      })),
+    }),
+  }).catch(() => null);
+  if (validation && !validation.ok) {
+    toast.error(validation.data.error || "This order contains a members-only product.");
+    return;
+  }
+  const discounts = validation?.data.discounts || [];
+  const effectiveTotal = cart.reduce((total, item) => {
+    const discount = discounts.find((d) => d.slug === item.slug);
+    const unitPrice = discount ? Math.min(item.price, discount.unitPrice) : item.price;
+    return total + unitPrice * item.quantity;
+  }, 0);
 const today = new Date();
 
 const date =
@@ -50,7 +75,8 @@ const orderId = `ELA-${date}-${String(orderCount).padStart(4, "0")}`;
   orderId,
   date: new Date().toISOString(),
   items: cart,
-  total: subtotal,
+  total: effectiveTotal,
+  earlyAccessDiscounts: discounts,
   status: "Confirmed",
   payment,
   customer: form,
@@ -69,6 +95,13 @@ const orderId = `ELA-${date}-${String(orderCount).padStart(4, "0")}`;
     "elare-orders",
     JSON.stringify([order, ...previousOrders])
   );
+
+  // Persist to the database for admin sales/revenue statistics when
+  // Supabase is configured; never block order confirmation on it.
+  await apiFetch("/api/orders", {
+    method: "POST",
+    body: JSON.stringify(order),
+  }).catch(() => null);
 
   clearCart();
 

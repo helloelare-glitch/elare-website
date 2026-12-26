@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 
@@ -17,6 +17,7 @@ import { toast } from "sonner";
 
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/context/AuthContext";
+import { readTierHint } from "@/lib/elare/client";
 
 export default function LoginPage() {
   const router = useRouter();
@@ -37,10 +38,28 @@ export default function LoginPage() {
     password: "",
   });
 
+  const redirectTo =
+    typeof window !== "undefined"
+      ? new URLSearchParams(window.location.search).get("redirect")
+      : null;
+  const safeRedirect =
+    redirectTo && redirectTo.startsWith("/") && !redirectTo.startsWith("//")
+      ? redirectTo
+      : "/";
+  // Tier cannot be known before login; a non-sensitive hint from the
+  // previous session themes the page for returning Elite/Premier members.
+  const tierHint = useSyncExternalStore(
+    () => () => {},
+    () => readTierHint(),
+    () => null
+  );
+  const vipHint = tierHint === "elite" || tierHint === "premier";
+
   useEffect(() => {
     if (!authLoading && user) {
-      router.replace("/");
+      router.replace(safeRedirect);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [user, authLoading, router]);
 
   function handleChange(
@@ -84,7 +103,7 @@ export default function LoginPage() {
 
     toast.success("Welcome back!");
 
-    router.replace("/");
+    router.replace(safeRedirect);
     router.refresh();
   }
 
@@ -117,15 +136,15 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#0F0F0F] text-white">
+    <main className={`relative min-h-screen overflow-hidden text-white ${vipHint ? "bg-[#12071f]" : "bg-[#0F0F0F]"}`}>
 
       {/* Background Glow */}
 
-      <div className="absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full bg-[#D4AF37]/10 blur-[160px]" />
+      <div className={`absolute left-1/2 top-0 h-[520px] w-[520px] -translate-x-1/2 rounded-full blur-[160px] ${vipHint ? "bg-[#7c3aed]/25" : "bg-[#D4AF37]/10"}`} />
 
       <section className="relative mx-auto flex min-h-screen max-w-md items-center justify-center px-5 py-16">
 
-        <div className="w-full rounded-[34px] border border-[#2A2A2A] bg-gradient-to-b from-[#1B1B1B] to-[#141414] p-8 shadow-[0_35px_90px_rgba(0,0,0,.55)]">
+        <div className={`w-full rounded-[34px] border p-8 shadow-[0_35px_90px_rgba(0,0,0,.55)] ${vipHint ? "border-[#d4af37]/50 bg-[#1d0b33]" : "border-[#2A2A2A] bg-gradient-to-b from-[#1B1B1B] to-[#141414]"}`}>
 
           <p className="text-center text-xs uppercase tracking-[0.45em] text-[#D4AF37]">
             ELARE

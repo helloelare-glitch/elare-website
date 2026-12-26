@@ -1,4 +1,6 @@
 import { products } from "@/data/products";
+import { anonClient, isServerSupabaseConfigured, mapDbProduct } from "@/lib/server/supabaseServer";
+import type { Product } from "@/types/product";
 import { notFound } from "next/navigation";
 import ProductGallery from "@/components/product/ProductGallery";
 import ProductActions from "@/components/product/ProductActions";
@@ -19,7 +21,16 @@ type Props = {
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
 
-  const product = products.find((p) => p.slug === slug);
+  let product: Product | undefined = products.find((p) => p.slug === slug);
+  if (isServerSupabaseConfigured) {
+    const { data } = await anonClient()
+      .from("products")
+      .select("*")
+      .eq("slug", slug)
+      .eq("availability", "active")
+      .maybeSingle();
+    if (data) product = mapDbProduct(data as Record<string, unknown>) as Product;
+  }
 
   if (!product) {
     notFound();

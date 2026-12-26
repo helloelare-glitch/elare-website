@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard from "@/components/product/ProductCard";
 import SearchBar from "@/components/search/SearchBar";
-import { products } from "@/data/products";
+import { products as staticProducts } from "@/data/products";
+import type { Product } from "@/types/product";
 import { useRouter } from "next/navigation";
 
 type Props = {
@@ -20,6 +21,21 @@ export default function ShopClient({
 
   const [searchQuery, setSearchQuery] =
     useState("");
+
+  // Admin-managed database products replace the static catalogue once the
+  // Supabase migration + env are configured and products exist (see
+  // docs/ELARE_SETUP.md). Until then the bundled catalogue is the fallback.
+  const [products, setProducts] = useState<Product[]>(staticProducts);
+  useEffect(() => {
+    fetch("/api/products")
+      .then((r) => r.json())
+      .then((data) => {
+        if (data.source === "database" && data.products?.length) {
+          setProducts(data.products);
+        }
+      })
+      .catch(() => {});
+  }, []);
 
   const changeCategory = (category: string) => {
     setSelectedCategory(category);
